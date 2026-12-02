@@ -59,6 +59,8 @@ def signals(monkeypatch):
 
 
 def run_with(monkeypatch, agent, statuses):
+    monkeypatch.setattr(agent_mod, "credentials", lambda: ("u", "p"))
+
     async def fake_read():
         return statuses
     monkeypatch.setattr(agent_mod, "read_laundry", fake_read)
@@ -111,3 +113,9 @@ def test_failed_login_backs_off(monkeypatch):
         with pytest.raises(RuntimeError):
             asyncio.run(client.read_laundry())
     assert len(calls) == 1  # the second call doesn't send the password again
+
+
+def test_agent_without_credentials_does_nothing(monkeypatch, signals):
+    monkeypatch.setattr(agent_mod, "credentials", lambda: (None, None))
+    asyncio.run(WhirlpoolLaundryAgent().run())
+    assert signals.sent == []

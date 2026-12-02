@@ -10,19 +10,9 @@ from jarvis_command_sdk import (
     IJarvisButton,
     IJarvisDeviceProtocol,
     IJarvisSecret,
-    JarvisSecret,
 )
 
-from whirlpool_shared.client import read_laundry
-
-
-def whirlpool_secrets() -> list[IJarvisSecret]:
-    return [
-        JarvisSecret("WHIRLPOOL_USERNAME", "Email of your Whirlpool app account", "integration", "string",
-                     is_sensitive=False, required=True, friendly_name="Whirlpool email"),
-        JarvisSecret("WHIRLPOOL_PASSWORD", "Password of your Whirlpool app account", "integration", "string",
-                     is_sensitive=True, required=True, friendly_name="Whirlpool password"),
-    ]
+from whirlpool_shared.client import read_laundry, whirlpool_secrets
 
 
 class WhirlpoolProtocol(IJarvisDeviceProtocol):

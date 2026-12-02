@@ -13,8 +13,7 @@ from typing import Any
 
 from jarvis_command_sdk import AgentSchedule, IJarvisAgent, IJarvisSecret, JarvisSignals
 
-from device_families.whirlpool.protocol import whirlpool_secrets
-from whirlpool_shared.client import LaundryStatus, read_laundry
+from whirlpool_shared.client import LaundryStatus, credentials, read_laundry, whirlpool_secrets
 
 _signals = JarvisSignals("whirlpool_laundry")
 _ACTIVE = ("running", "paused", "delayed")
@@ -78,6 +77,8 @@ class WhirlpoolLaundryAgent(IJarvisAgent):
         return self._context
 
     async def run(self) -> None:
+        if not all(credentials()):
+            return  # not set up yet: not a failure
         statuses = await read_laundry()
         now = datetime.now().astimezone()
         for s in statuses:

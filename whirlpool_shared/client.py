@@ -10,7 +10,7 @@ import time
 from dataclasses import dataclass
 
 import aiohttp
-from jarvis_command_sdk import JarvisStorage
+from jarvis_command_sdk import IJarvisSecret, JarvisSecret, JarvisStorage
 from whirlpool.appliancesmanager import AppliancesManager
 from whirlpool.auth import AccountLockedError, Auth
 from whirlpool.backendselector import BackendSelector
@@ -54,6 +54,15 @@ class LaundryStatus:
 
 def slugify(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+
+
+def whirlpool_secrets() -> list[IJarvisSecret]:
+    return [
+        JarvisSecret("WHIRLPOOL_USERNAME", "Email of your Whirlpool app account", "integration", "string",
+                     is_sensitive=False, required=True, friendly_name="Whirlpool email"),
+        JarvisSecret("WHIRLPOOL_PASSWORD", "Password of your Whirlpool app account", "integration", "string",
+                     is_sensitive=True, required=True, friendly_name="Whirlpool password"),
+    ]
 
 
 def credentials() -> tuple[str | None, str | None]:
