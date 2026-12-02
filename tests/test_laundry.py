@@ -40,6 +40,8 @@ def test_status_maps_library_values():
                         get_time_remaining=lambda: 3180, get_online=lambda: True, get_door_open=lambda: False)
     s = status_of("washer", a)
     assert (s.state, s.remaining_minutes, s.entity_id, s.model) == ("running", 53, "washer.washer", "WTW8127LC")
+    a.get_machine_state = lambda: SimpleNamespace(name="Standby")
+    assert status_of("washer", a).remaining_minutes is None  # idle: the cycle's length, not time left
 
 
 class FakeSignals:

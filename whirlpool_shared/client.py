@@ -72,12 +72,13 @@ def credentials() -> tuple[str | None, str | None]:
 
 def status_of(domain: str, appliance) -> LaundryStatus:
     st = appliance.get_machine_state()
-    remaining = appliance.get_time_remaining()
+    state = _STATES.get(st.name, "unknown") if st is not None else "unknown"
+    # Idle machines report the selected cycle's full length, not time left.
+    remaining = appliance.get_time_remaining() if state in ("running", "paused", "delayed") else None
     return LaundryStatus(
         said=appliance.said, name=appliance.name or domain.title(), domain=domain,
         model=appliance.appliance_info.model_number or "", online=bool(appliance.get_online()),
-        state=_STATES.get(st.name, "unknown") if st is not None else "unknown",
-        door_open=appliance.get_door_open(),
+        state=state, door_open=appliance.get_door_open(),
         remaining_minutes=None if remaining is None else remaining // 60,
     )
 
