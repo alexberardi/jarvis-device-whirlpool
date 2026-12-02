@@ -20,7 +20,8 @@ components:
 
 packages:
   # 1.3.0: the last release for Python < 3.14 (the Go node's package venv is 3.12).
-  - name: whirlpool-sixth-sense==1.3.0
+  - name: whirlpool-sixth-sense
+    version: "1.3.0"
 
 secrets:
   - key: WHIRLPOOL_USERNAME
